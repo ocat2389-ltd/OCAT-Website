@@ -484,14 +484,19 @@ html:has(.home) {
   position: relative;
   z-index: 1;
   width: min(276px, 100%);
-  height: auto;
   filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.62));
+}
+
+.home-robot__image img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .home-robot__shadow {
   width: 190px;
   height: 22px;
-  margin-top: -26px;
+  margin-top: -10px;
   border-radius: 50%;
   background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 100%);
 }

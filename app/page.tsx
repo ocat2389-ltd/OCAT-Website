@@ -260,14 +260,20 @@ export default function Home() {
 
             <div className="home-robot__figure">
               <div className="home-robot__halo" aria-hidden="true" />
-              <Image
-                className="home-robot__image"
-                src="/home/panguan-robot.png"
-                alt="PANGUAN juvenile penguin animatronic robot"
-                width={380}
-                height={476}
-                sizes="(max-width: 809px) 240px, 300px"
-              />
+              <picture className="home-robot__image">
+                <source
+                  media="(prefers-reduced-motion: no-preference)"
+                  srcSet="/home/pebble-jump.webp"
+                  type="image/webp"
+                />
+                <Image
+                  src="/home/pebble-still.webp"
+                  alt="Pebble, a soft gray penguin mascot"
+                  width={192}
+                  height={208}
+                  unoptimized
+                />
+              </picture>
               <div className="home-robot__shadow" aria-hidden="true" />
             </div>
 
