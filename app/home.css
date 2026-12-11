@@ -487,10 +487,34 @@ html:has(.home) {
   filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.62));
 }
 
-.home-robot__image img {
+.home-robot__image picture img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.home-robot__look {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.home-robot__look img {
+  display: block;
+  max-width: none;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-robot__image[data-looking] picture {
+    opacity: 0;
+  }
+
+  .home-robot__image[data-looking] .home-robot__look {
+    opacity: 1;
+  }
 }
 
 .home-robot__shadow {

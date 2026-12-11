@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FeatureList, type FeatureListItem } from "@/components/home/FeatureList";
 import { Reveal } from "@/components/home/Reveal";
+import { RobotPenguin } from "@/components/home/RobotPenguin";
 import { Testimonials, type Testimonial } from "@/components/home/Testimonials";
 import { UseCaseTabs, type UseCase } from "@/components/home/UseCaseTabs";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -260,20 +261,7 @@ export default function Home() {
 
             <div className="home-robot__figure">
               <div className="home-robot__halo" aria-hidden="true" />
-              <picture className="home-robot__image">
-                <source
-                  media="(prefers-reduced-motion: no-preference)"
-                  srcSet="/home/pebble-jump.webp"
-                  type="image/webp"
-                />
-                <Image
-                  src="/home/pebble-still.webp"
-                  alt="Pebble, a soft gray penguin mascot"
-                  width={192}
-                  height={208}
-                  unoptimized
-                />
-              </picture>
+              <RobotPenguin />
               <div className="home-robot__shadow" aria-hidden="true" />
             </div>
 
