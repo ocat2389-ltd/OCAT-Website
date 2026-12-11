@@ -487,13 +487,13 @@ html:has(.home) {
   filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.62));
 }
 
-.home-robot__image picture img {
+.home-robot__still {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.home-robot__look {
+.home-robot__sprite {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -501,18 +501,18 @@ html:has(.home) {
   pointer-events: none;
 }
 
-.home-robot__look img {
+.home-robot__sprite img {
   display: block;
   max-width: none;
-  height: 100%;
+  height: auto;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home-robot__image[data-looking] picture {
+  .home-robot__image[data-animated] .home-robot__still {
     opacity: 0;
   }
 
-  .home-robot__image[data-looking] .home-robot__look {
+  .home-robot__image[data-animated] .home-robot__sprite {
     opacity: 1;
   }
 }
