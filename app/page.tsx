@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FeatureList, type FeatureListItem } from "@/components/home/FeatureList";
 import { Reveal } from "@/components/home/Reveal";
+import { RobotPenguin } from "@/components/home/RobotPenguin";
 import { Testimonials, type Testimonial } from "@/components/home/Testimonials";
 import { UseCaseTabs, type UseCase } from "@/components/home/UseCaseTabs";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -260,14 +261,7 @@ export default function Home() {
 
             <div className="home-robot__figure">
               <div className="home-robot__halo" aria-hidden="true" />
-              <Image
-                className="home-robot__image"
-                src="/home/panguan-robot.png"
-                alt="PANGUAN juvenile penguin animatronic robot"
-                width={380}
-                height={476}
-                sizes="(max-width: 809px) 240px, 300px"
-              />
+              <RobotPenguin />
               <div className="home-robot__shadow" aria-hidden="true" />
             </div>
 
