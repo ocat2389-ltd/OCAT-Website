@@ -26,22 +26,48 @@ const YOUTUBE_ID = "bQucrv3WtlI";
 
 const pillars = [
   {
+    index: "01",
     title: "Realistic Movement",
     body: "We precisely engineer essential touchpoints to make the robots feel alive.",
     image: "/home/feature-movement.png",
     imageAlt: "Cutaway render of the animatronic head mechanism",
   },
   {
+    index: "02",
     title: "Precise Mechanics",
     body: "All components are fitted into a highly efficient space.",
     image: "/home/feature-mechanics.jpeg",
     imageAlt: "Close-up render of a belt-driven joint assembly",
   },
   {
+    index: "03",
     title: "Modular Design",
     body: "All components are built with modularity in mind, allowing quick adaptation of the robot's use case.",
     image: "/home/feature-modular.png",
     imageAlt: "Render of the modular internal frame",
+  },
+];
+
+const robotSpecs = [
+  {
+    tag: "01 / Exterior",
+    title: "Biomimetic Shell",
+    body: "A soft, juvenile-penguin form built for calm, safe physical contact.",
+  },
+  {
+    tag: "02 / Motion",
+    title: "Expressive Kinematics",
+    body: "Head tilts, nods, and wing flaps driven by adaptive behavior trees.",
+  },
+  {
+    tag: "03 / Compute",
+    title: "On-Device Edge AI",
+    body: "NVIDIA Jetson Orin runs vision and behavior locally, with zero latency.",
+  },
+  {
+    tag: "04 / Safety",
+    title: "Sensing & Stability",
+    body: "Stereo-depth auto-stop and IMU tilt detection keep every encounter controlled.",
   },
 ];
 
@@ -153,33 +179,35 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="home-section" id="about">
-        <Reveal>
-          <SectionLabel>Introducing Message</SectionLabel>
-          <div className="home-intro">
-            <h2 className="home-title-lg">
-              Robotics Has an Emotional Deficit. AI is Trapped in a Screen. We Bridge the Gap.{" "}
-              <span>
-                Large Language Models and Vision Systems have made AI incredibly smart, but they
-                remain isolated behind glass. At the same time, traditional consumer and service
-                robotics feel rigid and lifeless.
-              </span>
-            </h2>
-            <p className="home-title-lg">
-              <span>
-                Our mission is to provide the missing physical bridge. By combining
-                state-of-the-art Edge AI with highly articulated, modular animatronic skeletons,
-                we are creating a new class of
-              </span>{" "}
-              AI Pets and Companion Robots{" "}
-              <span>that can see, feel, adapt, and touch the physical world.</span>
-            </p>
+      <section className="home-section home-section--vision" id="about">
+        <Reveal className="home-vision">
+          <div className="home-vision__main">
+            <h2 className="home-vision__headline">Social Robots powered by AI</h2>
+            <div className="home-vision__columns">
+              <div className="home-vision__col">
+                <p className="home-vision__eyebrow">01 — The Deficit</p>
+                <p>
+                  Large Language Models and Vision Systems have made AI incredibly smart, but they
+                  remain isolated behind glass. At the same time, traditional consumer and service
+                  robotics feel rigid and lifeless.
+                </p>
+              </div>
+              <div className="home-vision__col">
+                <p className="home-vision__eyebrow">02 — Our Mission</p>
+                <p>
+                  Our mission is to provide the missing physical bridge. By combining
+                  state-of-the-art Edge AI with highly articulated, modular animatronic skeletons,
+                  we are creating a new class of <strong>AI Pets and Companion Robots</strong> that
+                  can see, feel, adapt, and touch the physical world.
+                </p>
+              </div>
+            </div>
           </div>
         </Reveal>
-        <Reveal>
+        <Reveal className="home-pillars-wrap">
           <ul className="home-pillars">
             {pillars.map((pillar) => (
-              <li key={pillar.title}>
+              <li className="home-pillar" key={pillar.title}>
                 <div className="home-pillars__media">
                   <Image
                     src={pillar.image}
@@ -188,11 +216,72 @@ export default function Home() {
                     sizes="(max-width: 809px) calc(100vw - 48px), 352px"
                   />
                 </div>
-                <h3 className="home-title-sm">{pillar.title}</h3>
-                <p>{pillar.body}</p>
+                <div className="home-pillar__body">
+                  <span className="home-pillar__index">{pillar.index}</span>
+                  <h3 className="home-title-sm">{pillar.title}</h3>
+                  <p>{pillar.body}</p>
+                </div>
               </li>
             ))}
           </ul>
+        </Reveal>
+      </section>
+
+      <section className="home-section home-section--robot" id="robot">
+        <Reveal className="home-robot__header">
+          <SectionLabel>Learn More of the Robot</SectionLabel>
+          <div className="home-robot__heading-row">
+            <h2 className="home-title-lg home-robot__title">
+              Meet Panguan <span>— gentle biomimetic form outside, physical AI within.</span>
+            </h2>
+            <div className="home-robot__aside">
+              <p className="home-robot__lede">
+                Designed from the ground up to earn trust in sensitive animal habitats and
+                high-touch public spaces alike.
+              </p>
+              <Link className="home-button" href="/blog/panguan-ocean-park">
+                Read the Field Notes
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal className="home-robot__stage">
+          <div className="home-robot__grid">
+            <div className="home-robot__specs">
+              {robotSpecs.slice(0, 2).map((spec) => (
+                <article className="home-robot__spec" key={spec.tag}>
+                  <span className="home-robot__tag">{spec.tag}</span>
+                  <h3 className="home-title-sm">{spec.title}</h3>
+                  <p>{spec.body}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="home-robot__figure">
+              <div className="home-robot__halo" aria-hidden="true" />
+              <Image
+                className="home-robot__image"
+                src="/home/panguan-robot.png"
+                alt="PANGUAN juvenile penguin animatronic robot"
+                width={380}
+                height={476}
+                sizes="(max-width: 809px) 240px, 300px"
+              />
+              <div className="home-robot__shadow" aria-hidden="true" />
+            </div>
+
+            <div className="home-robot__specs">
+              {robotSpecs.slice(2, 4).map((spec) => (
+                <article className="home-robot__spec" key={spec.tag}>
+                  <span className="home-robot__tag">{spec.tag}</span>
+                  <h3 className="home-title-sm">{spec.title}</h3>
+                  <p>{spec.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
         </Reveal>
       </section>
 

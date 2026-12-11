@@ -18,8 +18,9 @@ export function SiteFooter({ theme = "light" }: { theme?: "dark" | "light" }) {
         </div>
         <nav className="site-footer__nav" aria-label="Footer navigation">
           <h2>Navigation</h2>
-          <Link href="/#about">About</Link>
-          <Link href="/#features">Features</Link>
+          <Link href="/#about">Vision</Link>
+          <Link href="/#robot">Robot</Link>
+          <Link href="/#features">Use Cases</Link>
           <Link href="/#testimonials">Testimonials</Link>
           <Link href="/blog">Blog</Link>
         </nav>

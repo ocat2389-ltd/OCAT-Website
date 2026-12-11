@@ -12,8 +12,9 @@ const themes: readonly string[] = ["hero", "dark", "light"];
 
 const links: { href: Route; label: string }[] = [
   { href: "/", label: "Home" },
-  { href: "/#about", label: "About" },
-  { href: "/#features", label: "Features" },
+  { href: "/#about", label: "Vision" },
+  { href: "/#robot", label: "Robot" },
+  { href: "/#features", label: "Use Cases" },
   { href: "/#testimonials", label: "Testimonials" },
   { href: "/blog", label: "Blog" },
 ];
