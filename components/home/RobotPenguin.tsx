@@ -158,7 +158,7 @@ export function RobotPenguin() {
       <Image
         className="home-robot__still"
         src="/home/pebble-still.webp"
-        alt="Pebble, a soft gray penguin mascot"
+        alt="PANGUAN, a soft gray robotic penguin wearing a dark brown plaid bow tie"
         width={frameWidth}
         height={frameHeight}
         unoptimized
