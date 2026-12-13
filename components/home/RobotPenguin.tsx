@@ -7,29 +7,52 @@ const motionPreference = "(prefers-reduced-motion: no-preference)";
 const frameWidth = 192;
 const frameHeight = 208;
 const sheetColumns = 8;
-const sheetRows = 11;
+const sheetRows = 14;
 const firstLookFrame = 9 * sheetColumns;
 const lookDirections = 16;
-const mousePause = 240;
+const mousePause = 320;
+const cursorGestureIntervalMs = 1900;
 
-type Sequence = { row: number; durations: readonly number[] };
+type SequenceKind = "normal" | "waddle-right" | "waddle-left";
+type Sequence = { row: number; durations: readonly number[]; kind?: SequenceKind };
 
-const idle: Sequence = { row: 0, durations: [280, 110, 110, 140, 140, 320] };
-const waddleDurations = [120, 120, 120, 120, 120, 120, 120, 220];
+const idle: Sequence = { row: 0, durations: [240, 110, 110, 130, 130, 260] };
+const waddleDurations = [125, 125, 125, 125, 125, 125, 125, 190];
+
 const gestures: Sequence[] = [
-  { row: 1, durations: waddleDurations }, // Waddle right
-  { row: 2, durations: waddleDurations }, // Waddle left
-  { row: 3, durations: [140, 140, 140, 280] }, // Wave
+  { row: 1, durations: waddleDurations, kind: "waddle-right" }, // Waddle right
+  { row: 2, durations: waddleDurations, kind: "waddle-left" }, // Waddle left
+  { row: 3, durations: [140, 140, 160, 300] }, // Wave
   { row: 4, durations: [140, 140, 140, 140, 280] }, // Jump
-  { row: 5, durations: [140, 140, 140, 140, 140, 140, 140, 240] }, // Disappointed
-  { row: 6, durations: [150, 150, 150, 150, 150, 260] }, // Waiting
+  { row: 5, durations: [140, 140, 150, 160, 220, 160, 140, 240] }, // Bow / Disappointed
+  { row: 6, durations: [170, 160, 150, 160, 240, 300] }, // Fixing bow tie
   { row: 7, durations: [120, 120, 120, 120, 120, 220] }, // Working
-  { row: 8, durations: [150, 150, 150, 150, 150, 280] }, // Reviewing
+  { row: 8, durations: [150, 150, 150, 150, 320, 240] }, // Reviewing + smile
+  { row: 11, durations: [170, 160, 220, 230, 260, 230, 170, 240] }, // Teddy bear hug
+  { row: 12, durations: [170, 160, 220, 260, 280, 200, 170, 240] }, // Butler tea service
+  { row: 13, durations: [140, 160, 190, 140, 170, 180, 160, 260] }, // Very happy companion bounce
 ];
+
+// Horizontal offset (px) and waddle roll (deg) per frame for walking rows
+const waddleOffsets = [6, 16, 26, 32, 28, 20, 10, 0];
+const waddleTilts = [-4, 4, -4, 4, -4, 4, -3, 0];
+
+function shuffleIndices(length: number, avoidFirst?: number): number[] {
+  const arr = Array.from({ length }, (_, i) => i);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  if (avoidFirst !== undefined && arr.length > 1 && arr[0] === avoidFirst) {
+    [arr[0], arr[1]] = [arr[1], arr[0]];
+  }
+  return arr;
+}
 
 export function RobotPenguin() {
   const figureRef = useRef<HTMLDivElement>(null);
   const [frame, setFrame] = useState<number | null>(null);
+  const [waddleTransform, setWaddleTransform] = useState<string>("");
   const [sheetLoaded, setSheetLoaded] = useState(false);
 
   useEffect(() => {
@@ -43,39 +66,80 @@ export function RobotPenguin() {
     let timer = 0;
     let inView = false;
     let playing = false;
-    let previousGesture: Sequence | undefined;
+    let gestureLocked = false;
+    let trackingStartedAt = 0;
+    let lastGestureIdx: number | undefined;
+    let bag: number[] = [];
+
+    function nextGesture(): Sequence {
+      if (bag.length === 0) {
+        bag = shuffleIndices(gestures.length, lastGestureIdx);
+      }
+      const idx = bag.shift()!;
+      lastGestureIdx = idx;
+      return gestures[idx];
+    }
 
     function clearPlayback() {
       window.clearTimeout(timer);
       window.cancelAnimationFrame(animationFrame);
       pointer = null;
       animationFrame = 0;
+      gestureLocked = false;
+      trackingStartedAt = 0;
+      setWaddleTransform("");
     }
 
-    function playSequence(sequence: Sequence, onComplete: () => void, index = 0) {
+    function applyWaddle(sequence: Sequence, index: number) {
+      if (sequence.kind === "waddle-right") {
+        const dx = waddleOffsets[index] ?? 0;
+        const rot = waddleTilts[index] ?? 0;
+        setWaddleTransform(`translateX(${dx}px) rotate(${rot}deg)`);
+      } else if (sequence.kind === "waddle-left") {
+        const dx = -(waddleOffsets[index] ?? 0);
+        const rot = -(waddleTilts[index] ?? 0);
+        setWaddleTransform(`translateX(${dx}px) rotate(${rot}deg)`);
+      } else {
+        setWaddleTransform("");
+      }
+    }
+
+    function playSequence(
+      sequence: Sequence,
+      onComplete: () => void,
+      index = 0,
+      lock = false,
+    ) {
+      gestureLocked = lock;
       setFrame(sequence.row * sheetColumns + index);
+      applyWaddle(sequence, index);
       timer = window.setTimeout(() => {
         if (index + 1 < sequence.durations.length) {
-          playSequence(sequence, onComplete, index + 1);
+          playSequence(sequence, onComplete, index + 1, lock);
         } else {
+          gestureLocked = false;
+          setWaddleTransform("");
           onComplete();
         }
       }, sequence.durations[index]);
     }
 
     function playGesture() {
-      const choices = gestures.filter((gesture) => gesture !== previousGesture);
-      const gesture = choices[Math.floor(Math.random() * choices.length)];
-      previousGesture = gesture;
-      playSequence(gesture, playIdle);
+      const gesture = nextGesture();
+      playSequence(gesture, playIdle, 0, true);
     }
 
     function playIdle() {
-      playSequence(idle, playGesture);
+      playSequence(idle, playGesture, 0, false);
     }
 
     function stopTracking() {
       if (!pointer) return;
+      if (gestureLocked) {
+        pointer = null;
+        trackingStartedAt = 0;
+        return;
+      }
       clearPlayback();
       playGesture();
     }
@@ -96,7 +160,7 @@ export function RobotPenguin() {
 
     const updateLook = () => {
       animationFrame = 0;
-      if (!pointer) return;
+      if (!pointer || gestureLocked) return;
 
       const bounds = figure.getBoundingClientRect();
       // The poses are ordered clockwise from straight up.
@@ -105,6 +169,7 @@ export function RobotPenguin() {
       const angle = Math.atan2(offsetX, -offsetY);
       const direction = Math.round((angle * lookDirections) / (2 * Math.PI));
       const nearestFrame = (direction + lookDirections) % lookDirections;
+      setWaddleTransform("");
       setFrame(Math.hypot(offsetX, offsetY) < 14 ? 0 : firstLookFrame + nearestFrame);
     };
 
@@ -118,6 +183,21 @@ export function RobotPenguin() {
       const { clientX: x, clientY: y } = event;
       if (lastMousePosition?.x === x && lastMousePosition.y === y) return;
       lastMousePosition = { x, y };
+
+      // Let an active personality animation finish cleanly instead of aborting it on tiny mouse jitters.
+      if (gestureLocked) return;
+
+      const now = performance.now();
+      if (!trackingStartedAt) {
+        trackingStartedAt = now;
+      }
+
+      // While tracking the cursor, periodically perform a personality animation so all animations appear!
+      if (now - trackingStartedAt >= cursorGestureIntervalMs) {
+        clearPlayback();
+        playGesture();
+        return;
+      }
 
       pointer = event;
       window.clearTimeout(timer);
@@ -154,7 +234,15 @@ export function RobotPenguin() {
   const row = Math.floor((frame ?? 0) / sheetColumns);
 
   return (
-    <div className="home-robot__image" ref={figureRef} data-animated={showSprite || undefined}>
+    <div
+      className="home-robot__image"
+      ref={figureRef}
+      data-animated={showSprite || undefined}
+      style={{
+        transform: waddleTransform || undefined,
+        transition: "transform 125ms ease-in-out",
+      }}
+    >
       <Image
         className="home-robot__still"
         src="/home/pebble-still.webp"
