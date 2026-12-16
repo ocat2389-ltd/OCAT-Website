@@ -20,7 +20,7 @@ const links: { href: Route; label: string }[] = [
 ];
 
 // Below this width the inline links collapse into the full-screen menu (keep in sync with globals.css).
-const MENU_QUERY = "(max-width: 1199px)";
+const MENU_QUERY = "(max-width: 820px)";
 
 // The header takes its theme from whichever [data-nav-theme] region sits underneath it.
 // Regions are read in DOM order, so a nested region overrides its parent; no region means "light".
@@ -37,7 +37,7 @@ export function SiteHeader({ initialTheme = "light" }: { initialTheme?: NavTheme
 
     const update = () => {
       frame = 0;
-      const probe = (ref.current?.offsetHeight ?? 64) / 2;
+      const probe = (ref.current?.offsetHeight ?? 56) / 2;
       let next: NavTheme = "light";
       for (const region of document.querySelectorAll<HTMLElement>("[data-nav-theme]")) {
         const rect = region.getBoundingClientRect();
@@ -103,23 +103,20 @@ export function SiteHeader({ initialTheme = "light" }: { initialTheme?: NavTheme
     };
   }, [open]);
 
+  const logoSrc = theme === "light" ? "/brand/ocat-nav-light.png" : "/brand/ocat-nav-dark.png";
+
   return (
     <>
       <header className="site-header" data-theme={theme} ref={ref}>
-        <div className="site-header__blur" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
         <div className="site-header__inner">
           <Link className="site-header__brand" href="/" aria-label="OCAT Robotics home">
             <Image
-              src="/brand/ocat-robotics-regular.png"
+              src={logoSrc}
               alt="OCAT Robotics"
-              width={78}
-              height={29}
+              width={107}
+              height={34}
               priority
+              unoptimized
             />
           </Link>
           <nav className="site-header__nav" aria-label="Primary navigation">

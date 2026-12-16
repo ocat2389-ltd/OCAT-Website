@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ContinuousCorner } from "@/components/ContinuousCorner";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -46,31 +45,40 @@ export default async function BlogArticlePage({ params }: PageProps) {
     <main>
       <SiteHeader />
       <article className="article-page">
-        <div className="article-page__inner">
-          <header className="article-header">
-            <div className="article-header__meta">
-              {formatDate(post.date)} / {post.category}
+        <div className="article-header-band">
+          <div className="article-page__inner">
+            <header className="article-header">
+              <div className="article-header__meta">
+                {formatDate(post.date)} / {post.category}
+              </div>
+              <h1 className="article-header__title">{post.title}</h1>
+              <p className="article-header__description">{post.description}</p>
+            </header>
+          </div>
+        </div>
+
+        <div className="article-body-band">
+          <div className="article-page__inner">
+            <div className="article-hero-media">
+              <Image
+                src={post.image}
+                alt={post.imageAlt}
+                fill
+                sizes="(max-width: 1167px) calc(100vw - 48px), 1120px"
+                priority
+                style={{ objectFit: "cover" }}
+              />
             </div>
-            <h1 className="article-header__title">{post.title}</h1>
-            <p className="article-header__description">{post.description}</p>
-          </header>
 
-          <ContinuousCorner className="article-hero-media" radius={30}>
-            <Image
-              src={post.image}
-              alt={post.imageAlt}
-              fill
-              sizes="(max-width: 1127px) calc(100vw - 48px), 1080px"
-              priority
-              style={{ objectFit: "cover" }}
-            />
-          </ContinuousCorner>
+            <div className="article-content-card">
+              <MarkdownContent source={post.content} />
+            </div>
 
-          <MarkdownContent source={post.content} />
-          <div className="article-backlink-row">
-            <Link className="article-backlink" href="/blog">
-              Back to Blog
-            </Link>
+            <div className="article-backlink-row">
+              <Link className="article-backlink" href="/blog">
+                Back to Blog
+              </Link>
+            </div>
           </div>
         </div>
       </article>

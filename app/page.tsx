@@ -11,7 +11,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import "./home.css";
 
 const description =
-  "We are building the foundational platform for intelligent, hyper-responsive animatronics. Powered by edge AI and adaptive behavior trees, our technology transforms static hardware into emotionally intelligent companions.";
+  "Expressive animatronics, powered by AI. A new class of emotionally intelligent robots.";
 
 export const metadata: Metadata = {
   description,
@@ -157,7 +157,6 @@ const testimonials: Testimonial[] = [
 export default function Home() {
   return (
     <main className="home" data-nav-theme="dark">
-      <div className="home-noise" aria-hidden="true" />
       <SiteHeader initialTheme="hero" />
 
       <header className="home-hero" id="hero" data-nav-theme="hero">
@@ -180,190 +179,232 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="home-section home-section--vision" id="about">
-        <Reveal className="home-vision">
-          <div className="home-vision__main">
-            <h2 className="home-vision__headline">Social Robots powered by AI</h2>
-            <div className="home-vision__columns">
-              <div className="home-vision__col">
-                <p className="home-vision__eyebrow">01 — The Deficit</p>
-                <p>
-                  Large Language Models and Vision Systems have made AI incredibly smart, but they
-                  remain isolated behind glass. At the same time, traditional consumer and service
-                  robotics feel rigid and lifeless.
-                </p>
+      {/* Band 1: Vision & Engineering Pillars (Base dark canvas #0a0a0a) */}
+      <div className="home-band home-band--base" id="about">
+        <section className="home-section home-section--vision">
+          <Reveal className="home-vision">
+            <div className="home-vision__main">
+              <div className="home-section__header">
+                <h2 className="home-vision__headline">Social Robots powered by AI</h2>
               </div>
-              <div className="home-vision__col">
-                <p className="home-vision__eyebrow">02 — Our Mission</p>
-                <p>
-                  Our mission is to provide the missing physical bridge. By combining
-                  state-of-the-art Edge AI with highly articulated, modular animatronic skeletons,
-                  we are creating a new class of <strong>AI Pets and Companion Robots</strong> that
-                  can see, feel, adapt, and touch the physical world.
-                </p>
+              <div className="home-vision__columns">
+                <article className="home-vision__col">
+                  <p className="home-vision__eyebrow">01 — The Deficit</p>
+                  <p>
+                    Large Language Models and Vision Systems have made AI incredibly smart, but they
+                    remain isolated behind glass. At the same time, traditional consumer and service
+                    robotics feel rigid and lifeless.
+                  </p>
+                </article>
+                <article className="home-vision__col">
+                  <p className="home-vision__eyebrow">02 — Our Mission</p>
+                  <p>
+                    Our mission is to provide the missing physical bridge. By combining
+                    state-of-the-art Edge AI with highly articulated, modular animatronic skeletons,
+                    we are creating a new class of <strong>AI Pets and Companion Robots</strong>{" "}
+                    that can see, feel, adapt, and touch the physical world.
+                  </p>
+                </article>
               </div>
             </div>
-          </div>
-        </Reveal>
-        <Reveal className="home-pillars-wrap">
-          <ul className="home-pillars">
-            {pillars.map((pillar) => (
-              <li className="home-pillar" key={pillar.title}>
-                <div className="home-pillars__media">
-                  <Image
-                    src={pillar.image}
-                    alt={pillar.imageAlt}
-                    fill
-                    sizes="(max-width: 809px) calc(100vw - 48px), 352px"
-                  />
-                </div>
-                <div className="home-pillar__body">
-                  <span className="home-pillar__index">{pillar.index}</span>
-                  <h3 className="home-title-sm">{pillar.title}</h3>
-                  <p>{pillar.body}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </section>
+          </Reveal>
 
-      <section className="home-section home-section--robot" id="robot">
-        <Reveal className="home-robot__header">
-          <SectionLabel>Learn More of the Robot</SectionLabel>
-          <div className="home-robot__heading-row">
-            <h2 className="home-title-lg home-robot__title">
-              Meet Panguan <span>— gentle biomimetic form outside, physical AI within.</span>
+          <Reveal className="home-pillars-wrap">
+            <ul className="home-pillars">
+              {pillars.map((pillar) => (
+                <li className="home-pillar" key={pillar.title}>
+                  <div className="home-pillars__media">
+                    <Image
+                      src={pillar.image}
+                      alt={pillar.imageAlt}
+                      fill
+                      sizes="(max-width: 809px) calc(100vw - 48px), 352px"
+                    />
+                  </div>
+                  <div className="home-pillar__body">
+                    <span className="home-pillar__index">{pillar.index}</span>
+                    <h3 className="home-title-sm">{pillar.title}</h3>
+                    <p>{pillar.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </section>
+      </div>
+
+      {/* Band 2: Meet Panguan / Interactive Robot Stage (Stepped dark surface #0f1013) */}
+      <div className="home-band home-band--alt" id="robot">
+        <section className="home-section home-section--robot">
+          <Reveal className="home-robot__header">
+            <SectionLabel>Learn More of the Robot</SectionLabel>
+            <div className="home-robot__heading-row">
+              <h2 className="home-title-lg home-robot__title">
+                Meet Panguan <span>— gentle biomimetic form outside, physical AI within.</span>
+              </h2>
+              <div className="home-robot__aside">
+                <p className="home-robot__lede">
+                  Designed from the ground up to earn trust in sensitive animal habitats and
+                  high-touch public spaces alike.
+                </p>
+                <Link className="home-button" href="/blog/panguan-ocean-park">
+                  Read the Field Notes
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal className="home-robot__stage">
+            <div className="home-robot__grid">
+              <div className="home-robot__specs">
+                {robotSpecs.slice(0, 2).map((spec) => (
+                  <article className="home-robot__spec" key={spec.tag}>
+                    <span className="home-robot__tag">{spec.tag}</span>
+                    <h3 className="home-title-sm">{spec.title}</h3>
+                    <p>{spec.body}</p>
+                  </article>
+                ))}
+              </div>
+
+              <div className="home-robot__figure">
+                <div className="home-robot__halo" aria-hidden="true" />
+                <RobotPenguin />
+                <div className="home-robot__shadow" aria-hidden="true" />
+              </div>
+
+              <div className="home-robot__specs">
+                {robotSpecs.slice(2, 4).map((spec) => (
+                  <article className="home-robot__spec" key={spec.tag}>
+                    <span className="home-robot__tag">{spec.tag}</span>
+                    <h3 className="home-title-sm">{spec.title}</h3>
+                    <p>{spec.body}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      </div>
+
+      {/* Band 3: Use Cases Showcase (Base dark canvas #0a0a0a + #081f32 marine panel block) */}
+      <div className="home-band home-band--base" id="features">
+        <section className="home-section">
+          <Reveal className="home-section__intro">
+            <SectionLabel>Use cases</SectionLabel>
+            <h2 className="home-title-lg home-title-lg--discover">
+              Discover Panguan <span>— our flagship experiential animatronics collaborated</span>{" "}
+              with Ocean Park Hong Kong.
             </h2>
-            <div className="home-robot__aside">
-              <p className="home-robot__lede">
-                Designed from the ground up to earn trust in sensitive animal habitats and
-                high-touch public spaces alike.
-              </p>
+          </Reveal>
+
+          <Reveal className="home-showcase">
+            <div className="home-showcase__partner-bar">
+              <Image
+                className="home-showcase__logos"
+                src="/home/panguan-ocean-park-logos.png"
+                alt="PANGUAN by OCAT Limited, in collaboration with Ocean Park Hong Kong"
+                width={1253}
+                height={261}
+                sizes="(max-width: 809px) calc(100vw - 96px), 520px"
+              />
+            </div>
+            <UseCaseTabs cases={useCases} />
+          </Reveal>
+        </section>
+      </div>
+
+      {/* Band 4: Penguin Caretaking Deep-Dive (Stepped dark surface #0f1013) */}
+      <div className="home-band home-band--alt">
+        <section className="home-section">
+          <Reveal className="home-section__intro">
+            <SectionLabel>Penguin Caretaking</SectionLabel>
+            <h2 className="home-title-lg home-title-lg--narrow">
+              Cover CCTV blind spots in a non-disruptive approach
+            </h2>
+          </Reveal>
+          <Reveal className="home-block-wrap">
+            <FeatureList items={caretakingSteps} mediaAspect="516 / 500" />
+          </Reveal>
+        </section>
+      </div>
+
+      {/* Band 5: Souvenir Retail Deep-Dive (Base dark canvas #0a0a0a) */}
+      <div className="home-band home-band--base" id="souvenir-retail">
+        <section className="home-section">
+          <Reveal className="home-section__split-header">
+            <div className="home-section__intro">
+              <SectionLabel>Souvenir Retail ― Redefine Human-Robot Interaction</SectionLabel>
+              <h2 className="home-title-lg home-title-lg--narrow">
+                Provide experience, not commodity.
+              </h2>
+            </div>
+            <a
+              className="home-button"
+              href={`https://youtu.be/${YOUTUBE_ID}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Watch on YouTube
+            </a>
+          </Reveal>
+
+          <Reveal className="home-block-wrap">
+            <div className="home-video-frame">
+              <div className="home-video">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?rel=0&modestbranding=1&playsinline=1`}
+                  title="PANGUAN souvenir retail demo"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal className="home-block-wrap">
+            <FeatureList items={retailSteps} mediaAspect="516 / 400" />
+          </Reveal>
+        </section>
+      </div>
+
+      {/* Band 6: Testimonials (Stepped dark surface #0f1013) */}
+      <div className="home-band home-band--alt" id="testimonials">
+        <section className="home-section">
+          <Reveal className="home-section__intro">
+            <SectionLabel>Testimonials</SectionLabel>
+            <h2 className="home-title-lg home-title-lg--stack">
+              What others whisper <span>about the experience</span>
+            </h2>
+          </Reveal>
+          <Reveal className="home-block-wrap">
+            <Testimonials items={testimonials} />
+          </Reveal>
+        </section>
+      </div>
+
+      {/* Band 7: Final CTA (Base dark canvas #0a0a0a) */}
+      <div className="home-band home-band--base home-band--last" id="final-cta">
+        <section className="home-section home-section--cta">
+          <Reveal className="home-cta">
+            <Image
+              src="/home/cta-skeleton.jpeg"
+              alt=""
+              fill
+              sizes="(max-width: 1199px) calc(100vw - 48px), 1120px"
+            />
+            <div className="home-cta__content">
+              <h2 className="home-title-lg">
+                Step into the future, guided by physical AI animatronics
+              </h2>
+              <p>Experience the tool right now. Just dive in and see what AI can do for you.</p>
               <Link className="home-button" href="/blog/panguan-ocean-park">
-                Read the Field Notes
+                Request Demo
               </Link>
             </div>
-          </div>
-        </Reveal>
-
-        <Reveal className="home-robot__stage">
-          <div className="home-robot__grid">
-            <div className="home-robot__specs">
-              {robotSpecs.slice(0, 2).map((spec) => (
-                <article className="home-robot__spec" key={spec.tag}>
-                  <span className="home-robot__tag">{spec.tag}</span>
-                  <h3 className="home-title-sm">{spec.title}</h3>
-                  <p>{spec.body}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="home-robot__figure">
-              <div className="home-robot__halo" aria-hidden="true" />
-              <RobotPenguin />
-              <div className="home-robot__shadow" aria-hidden="true" />
-            </div>
-
-            <div className="home-robot__specs">
-              {robotSpecs.slice(2, 4).map((spec) => (
-                <article className="home-robot__spec" key={spec.tag}>
-                  <span className="home-robot__tag">{spec.tag}</span>
-                  <h3 className="home-title-sm">{spec.title}</h3>
-                  <p>{spec.body}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-
-        </Reveal>
-      </section>
-
-      <section className="home-section" id="features">
-        <Reveal>
-          <SectionLabel>Use cases</SectionLabel>
-          <h2 className="home-title-lg home-title-lg--discover">
-            Discover Panguan <span>— our flagship experiential animatronics collaborated</span>{" "}
-            with Ocean Park Hong Kong.
-          </h2>
-        </Reveal>
-        <Reveal className="home-showcase">
-          <Image
-            className="home-showcase__logos"
-            src="/home/panguan-ocean-park-logos.png"
-            alt="PANGUAN by OCAT Limited, in collaboration with Ocean Park Hong Kong"
-            width={1253}
-            height={261}
-            sizes="(max-width: 809px) calc(100vw - 96px), 627px"
-          />
-          <UseCaseTabs cases={useCases} />
-        </Reveal>
-
-        <Reveal className="home-subsection">
-          <SectionLabel>Penguin Caretaking</SectionLabel>
-          <h2 className="home-title-lg home-title-lg--narrow">
-            Cover CCTV blind spots in a non-disruptive approach
-          </h2>
-          <FeatureList items={caretakingSteps} mediaAspect="516 / 500" />
-        </Reveal>
-
-        <Reveal className="home-subsection" id="souvenir-retail">
-          <SectionLabel>Souvenir Retail ― Redefine Human-Robot Interaction</SectionLabel>
-          <h2 className="home-title-lg home-title-lg--narrow">
-            Provide experience, not commodity.
-          </h2>
-          <a
-            className="home-button"
-            href={`https://youtu.be/${YOUTUBE_ID}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Watch on YouTube
-          </a>
-          <div className="home-video">
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?rel=0&modestbranding=1&playsinline=1`}
-              title="PANGUAN souvenir retail demo"
-              loading="lazy"
-              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-          </div>
-          <FeatureList items={retailSteps} mediaAspect="516 / 400" />
-        </Reveal>
-      </section>
-
-      <section className="home-section" id="testimonials">
-        <Reveal>
-          <SectionLabel>Testimonials</SectionLabel>
-          <h2 className="home-title-lg home-title-lg--stack">
-            What others whisper <span>about the experience</span>
-          </h2>
-        </Reveal>
-        <Reveal>
-          <Testimonials items={testimonials} />
-        </Reveal>
-      </section>
-
-      <section className="home-section home-section--cta" id="final-cta">
-        <Reveal className="home-cta">
-          <Image
-            src="/home/cta-skeleton.jpeg"
-            alt=""
-            fill
-            sizes="(max-width: 1199px) calc(100vw - 48px), 1080px"
-          />
-          <div className="home-cta__content">
-            <h2 className="home-title-lg">
-              Step into the future, guided by physical AI animatronics
-            </h2>
-            <p>Experience the tool right now. Just dive in and see what AI can do for you.</p>
-            <Link className="home-button" href="/blog/panguan-ocean-park">
-              Request Demo
-            </Link>
-          </div>
-        </Reveal>
-      </section>
+          </Reveal>
+        </section>
+      </div>
 
       <SiteFooter theme="dark" />
     </main>
@@ -376,7 +417,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 function MessageIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <path d="M4 5.5h16v11H9.5L6 19.5v-3H4z" />
       <path d="M8.5 11h.01M12 11h.01M15.5 11h.01" />
     </svg>
@@ -385,7 +426,7 @@ function MessageIcon() {
 
 function SparkleIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <path d="M10 4.5l1.8 4.7 4.7 1.8-4.7 1.8L10 17.5l-1.8-4.7L3.5 11l4.7-1.8z" />
       <path d="M18 3.5v4M16 5.5h4M18.5 16v3.5M16.75 17.75h3.5" />
     </svg>
@@ -394,7 +435,7 @@ function SparkleIcon() {
 
 function CheckIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="8.5" />
       <path d="M8.5 12.2l2.4 2.4 4.6-5" />
     </svg>

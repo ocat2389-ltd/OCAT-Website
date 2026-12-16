@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ContinuousCorner } from "@/components/ContinuousCorner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getAllPosts } from "@/lib/blog";
@@ -20,10 +19,14 @@ export default function BlogPage() {
   return (
     <main>
       <SiteHeader />
-      <section className="blog-page">
+
+      <section className="blog-band blog-band--hero">
         <div className="blog-page__inner">
+          <div className="blog-page-header">
+            <span className="blog-page-eyebrow">Featured Story</span>
+          </div>
           <Link className="blog-feature" href={blogHref(featured.slug)}>
-            <ContinuousCorner className="blog-feature__media" radius={24}>
+            <div className="blog-feature__media">
               <Image
                 src={featured.image}
                 alt={featured.imageAlt}
@@ -32,8 +35,8 @@ export default function BlogPage() {
                 priority
                 style={{ objectFit: "cover" }}
               />
-            </ContinuousCorner>
-            <div>
+            </div>
+            <div className="blog-feature__body">
               <div className="blog-feature__meta">
                 {formatDate(featured.date)} / {featured.category}
               </div>
@@ -41,14 +44,20 @@ export default function BlogPage() {
               <p className="blog-feature__excerpt">{featured.description}</p>
             </div>
           </Link>
+        </div>
+      </section>
 
-          <section className="blog-archive" aria-labelledby="all-posts">
-            <h2 className="blog-archive__heading" id="all-posts">
-              All Posts
-            </h2>
-            <p className="blog-archive__dek">
-              Stories, announcements, and product updates.
-            </p>
+      <section className="blog-band blog-band--archive" aria-labelledby="all-posts">
+        <div className="blog-page__inner">
+          <div className="blog-archive__header">
+            <div>
+              <h2 className="blog-archive__heading" id="all-posts">
+                All Posts
+              </h2>
+              <p className="blog-archive__dek">
+                Stories, announcements, and product updates.
+              </p>
+            </div>
             <div className="blog-archive__filters" aria-label="Article categories">
               {["All", "Field tests", "Animatronics", "Research", "Animal care"].map(
                 (filter, index) => (
@@ -61,28 +70,32 @@ export default function BlogPage() {
                 ),
               )}
             </div>
-            <div className="article-grid">
-              {archivePosts.map((post) => (
-                <Link className="article-card" href={blogHref(post.slug)} key={post.slug}>
-                  <ContinuousCorner className="article-card__media" radius={18}>
-                    <Image
-                      src={post.image}
-                      alt={post.imageAlt}
-                      fill
-                      sizes="(max-width: 767px) calc(100vw - 48px), 352px"
-                      style={{ objectFit: "cover" }}
-                    />
-                  </ContinuousCorner>
+          </div>
+
+          <div className="article-grid">
+            {archivePosts.map((post) => (
+              <Link className="article-card" href={blogHref(post.slug)} key={post.slug}>
+                <div className="article-card__media">
+                  <Image
+                    src={post.image}
+                    alt={post.imageAlt}
+                    fill
+                    sizes="(max-width: 767px) calc(100vw - 48px), 352px"
+                    style={{ objectFit: "cover" }}
+                  />
+                </div>
+                <div className="article-card__body">
                   <div className="article-card__meta">
                     {formatDate(post.date)} / {post.category}
                   </div>
                   <h3 className="article-card__title">{post.title}</h3>
-                </Link>
-              ))}
-            </div>
-          </section>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
+
       <SiteFooter />
     </main>
   );
