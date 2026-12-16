@@ -75,12 +75,20 @@
   pointer-events: none;
 }
 
-.panguan-hero__figure img {
+.panguan-hero__penguin {
   position: relative;
   z-index: 1;
-  width: min(470px, 100%);
+  width: min(560px, 100%);
+  mix-blend-mode: lighten;
+}
+
+.panguan-hero__video {
+  display: block;
+  width: 100%;
   height: auto;
-  filter: drop-shadow(0 28px 48px rgba(0, 0, 0, 0.72));
+  border-radius: 16px;
+  -webkit-mask-image: radial-gradient(ellipse 92% 94% at 50% 50%, #000 76%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 94% at 50% 50%, #000 76%, transparent 100%);
 }
 
 .panguan-hero__shadow {
@@ -104,8 +112,44 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
+}
+
+.panguan-mode-tabs {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.panguan-mode-tabs__btn {
+  min-height: 34px;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.panguan-mode-tabs__btn:hover {
+  color: var(--home-text);
+}
+
+.panguan-mode-tabs__btn.is-active {
+  background: var(--home-text);
+  color: var(--home-ink);
 }
 
 .panguan-spec-track {
@@ -164,15 +208,207 @@
   flex-direction: column;
   align-items: center;
   pointer-events: none;
+  transition: transform 220ms var(--ease-out);
 }
 
-.panguan-spec-stage__robot img {
+.panguan-spec-stage__robot--nod {
+  transform: translateY(5px) rotate(-1.4deg);
+}
+
+.panguan-spec-stage__robot--flap {
+  transform: translateY(-4px) scale(1.015);
+}
+
+.panguan-stage-pose {
   position: relative;
   z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  opacity: 0;
   filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.72));
+  transition: opacity 140ms ease;
+}
+
+.panguan-stage-pose--overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.panguan-stage-pose.is-active {
+  opacity: 1;
+}
+
+.panguan-spec-svg.is-hidden,
+.panguan-callout-labels.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+/* Interactive Auto Mode Speech Bubble & PS4 Controller Overlays */
+
+.panguan-demo-overlay {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+}
+
+.panguan-demo-overlay--auto {
+  left: 3%;
+  top: 16%;
+}
+
+.panguan-demo-overlay--ps4 {
+  right: 1%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Classic white speech bubble pointing outwards (bottom-left, away from penguin) */
+
+.panguan-speech-bubble {
+  position: relative;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 26px;
+  background: #ffffff;
+  color: #111113;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 260ms var(--ease-out),
+    box-shadow 200ms ease;
+}
+
+.panguan-speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  bottom: -11px;
+  width: 20px;
+  height: 16px;
+  background: #ffffff;
+  clip-path: polygon(35% 0%, 100% 0%, 0% 100%);
+}
+
+.panguan-speech-bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.panguan-speech-bubble.is-visible:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.56);
+}
+
+.panguan-speech-bubble__text {
+  display: block;
+  font-family: var(--home-display);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* Real PS4 Controller Photo + Highlighted Interactive ✕ Button */
+
+.panguan-ps4-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: panguan-fade-up 300ms var(--ease-out);
+}
+
+.panguan-ps4-visual {
+  position: relative;
+  width: min(300px, 28vw);
+  filter: drop-shadow(0 20px 38px rgba(0, 0, 0, 0.65));
+}
+
+.panguan-ps4-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.panguan-ps4-x-hotspot {
+  position: absolute;
+  width: 11.8%;
+  aspect-ratio: 1;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 2.5px solid #4aa6ff;
+  border-radius: 50%;
+  background: rgba(74, 166, 255, 0.22);
+  box-shadow:
+    0 0 0 3px rgba(74, 166, 255, 0.28),
+    0 0 20px rgba(74, 166, 255, 0.65);
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    background 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.panguan-ps4-x-hotspot:hover {
+  background: rgba(74, 166, 255, 0.34);
+  box-shadow:
+    0 0 0 4px rgba(74, 166, 255, 0.36),
+    0 0 26px rgba(74, 166, 255, 0.82);
+}
+
+.panguan-ps4-x-hotspot.is-pressed {
+  transform: translate(-50%, -50%) scale(0.84);
+  background: rgba(74, 166, 255, 0.62);
+  box-shadow:
+    0 0 0 6px rgba(74, 166, 255, 0.45),
+    0 0 32px rgba(74, 166, 255, 0.95);
+}
+
+.panguan-ps4-x-hotspot__pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(74, 166, 255, 0.65);
+  animation: panguan-x-ring 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.panguan-ps4-caption {
+  padding: 6px 14px;
+  border: 1px solid rgba(74, 166, 255, 0.34);
+  border-radius: 999px;
+  background: rgba(16, 20, 28, 0.82);
+  color: var(--home-text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+@keyframes panguan-x-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes panguan-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 .panguan-spec-stage__shadow {
@@ -358,6 +594,62 @@
   background: #000000;
 }
 
+/* Penguin in Public — Two-Column Split */
+
+.panguan-public-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.panguan-public-card {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--home-line);
+  border-radius: 24px;
+  background: var(--band-card);
+  overflow: hidden;
+  transition: border-color 220ms ease;
+}
+
+.panguan-public-card:hover {
+  border-color: var(--home-line-strong);
+}
+
+.panguan-public-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.panguan-public-card__media video,
+.panguan-public-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.panguan-public-card__body {
+  padding: 20px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.panguan-public-card__body p {
+  color: var(--home-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
 /* Footer CTA */
 
 .panguan-cta__content {
@@ -388,8 +680,8 @@
     gap: 32px;
   }
 
-  .panguan-hero__figure img {
-    width: min(290px, 76vw);
+  .panguan-hero__penguin {
+    width: min(380px, 90vw);
   }
 
   .panguan-spec-track {
@@ -421,6 +713,25 @@
     top: auto;
     width: min(280px, 74vw);
     height: auto;
+  }
+
+  .panguan-demo-overlay {
+    position: static;
+    transform: none;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .panguan-ps4-visual {
+    width: min(260px, 76vw);
+  }
+
+  .panguan-callout-labels.is-hidden {
+    display: none;
+  }
+
+  .panguan-public-grid {
+    grid-template-columns: 1fr;
   }
 
   .panguan-spec-svg {

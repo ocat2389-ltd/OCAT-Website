@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/home/Reveal";
+import { PanguanHeroPenguin } from "@/components/panguan/PanguanHeroPenguin";
 import { PanguanSpecStage } from "@/components/panguan/PanguanSpecStage";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -50,14 +51,7 @@ export default function PanguanPage() {
 
             <div className="panguan-hero__figure">
               <div className="panguan-hero__halo" aria-hidden="true" />
-              <Image
-                src="/panguan/panguan-cutout.png"
-                alt="PANGUAN expressive animatronic robot"
-                width={768}
-                height={1024}
-                priority
-                sizes="(max-width: 809px) 320px, 500px"
-              />
+              <PanguanHeroPenguin />
               <div className="panguan-hero__shadow" aria-hidden="true" />
             </div>
           </div>
@@ -94,8 +88,56 @@ export default function PanguanPage() {
         </section>
       </div>
 
-      {/* Band 4: Minimalist Footer CTA */}
-      <div className="home-band home-band--alt home-band--last">
+      {/* Band 4: Penguin in Public */}
+      <div className="home-band home-band--alt" id="public">
+        <section className="home-section">
+          <Reveal className="home-section__intro">
+            <p className="home-label">Penguin in Public</p>
+            <h2 className="home-title-lg">
+              Real-world encounters. <span>Designed for delight.</span>
+            </h2>
+          </Reveal>
+          <Reveal className="home-block-wrap">
+            <div className="panguan-public-grid">
+              <article className="panguan-public-card">
+                <div className="panguan-public-card__media">
+                  <video
+                    src="/panguan/public-touch-head.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    controls
+                    aria-label="PANGUAN responding to gentle head touches"
+                  />
+                </div>
+                <div className="panguan-public-card__body">
+                  <h3 className="home-title-sm">Smart Interactions</h3>
+                  <p>Responds naturally to gentle head touches and human curiosity.</p>
+                </div>
+              </article>
+
+              <article className="panguan-public-card">
+                <div className="panguan-public-card__media">
+                  <Image
+                    src="/panguan/public-hkust.jpg"
+                    alt="Child playing with PANGUAN at an HKUST showcase"
+                    fill
+                    sizes="(max-width: 860px) calc(100vw - 48px), 540px"
+                  />
+                </div>
+                <div className="panguan-public-card__body">
+                  <h3 className="home-title-sm">Playing at HKUST</h3>
+                  <p>Hands-on public demonstrations with visitors on campus at HKUST.</p>
+                </div>
+              </article>
+            </div>
+          </Reveal>
+        </section>
+      </div>
+
+      {/* Band 5: Minimalist Footer CTA */}
+      <div className="home-band home-band--base home-band--last">
         <section className="home-section home-section--cta">
           <Reveal className="home-cta panguan-cta">
             <Image
