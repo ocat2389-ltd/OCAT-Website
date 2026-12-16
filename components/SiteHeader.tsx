@@ -14,6 +14,7 @@ const links: { href: Route; label: string }[] = [
   { href: "/", label: "Home" },
   { href: "/#about", label: "Vision" },
   { href: "/#robot", label: "Robot" },
+  { href: "/panguan", label: "PANGUAN" },
   { href: "/#features", label: "Use Cases" },
   { href: "/#testimonials", label: "Testimonials" },
   { href: "/blog", label: "Blog" },

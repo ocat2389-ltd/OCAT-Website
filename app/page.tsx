@@ -80,7 +80,7 @@ const useCases: UseCase[] = [
     body: "The project began by evaluating the limitations of traditional wildlife monitoring tools, such as fixed CCTV networks and manual veterinary inspections. Standard security cameras suffer from severe geometric blind spots in rugged nesting environments, while frequent human intrusion into habitats causes intense stress, altering wild behavior and spiking the heart rates of nesting birds.",
     image: "/home/caretaking-remote.jpeg",
     imageAlt: "PANGUAN being driven from a phone beside king penguins at Ocean Park",
-    cta: { label: "Read the field notes", href: "/blog/panguan-ocean-park" },
+    cta: { label: "Read Ocean Park field notes", href: "/blog/panguan-ocean-park" },
   },
   {
     id: "retail",
@@ -247,8 +247,9 @@ export default function Home() {
                   Designed from the ground up to earn trust in sensitive animal habitats and
                   high-touch public spaces alike.
                 </p>
-                <Link className="home-button" href="/blog/panguan-ocean-park">
-                  Read the Field Notes
+                <Link className="home-button home-button--prominent" href="/panguan">
+                  Know more about PANGUAN
+                  <ArrowRightIcon />
                 </Link>
               </div>
             </div>
@@ -286,14 +287,55 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Band 3: Use Cases Showcase (Base dark canvas #0a0a0a + #081f32 marine panel block) */}
-      <div className="home-band home-band--base" id="features">
+      {/* Band 3: PANGUAN Home Robot Flagship Showcase (Base dark canvas #0a0a0a) */}
+      <div className="home-band home-band--base" id="home-robot">
         <section className="home-section">
           <Reveal className="home-section__intro">
-            <SectionLabel>Use cases</SectionLabel>
+            <SectionLabel>Home Robot</SectionLabel>
             <h2 className="home-title-lg home-title-lg--discover">
-              Discover Panguan <span>— our flagship experiential animatronics collaborated</span>{" "}
-              with Ocean Park Hong Kong.
+              Discover PANGUAN <span>— OCAT&apos;s flagship expressive animatronic robot.</span>
+            </h2>
+          </Reveal>
+
+          <Reveal className="home-block-wrap">
+            <div className="home-flagship">
+              <div className="home-flagship__media">
+                <video
+                  src="/panguan/household-demo.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  aria-label="PANGUAN expressive animatronic home robot demo"
+                />
+              </div>
+              <div className="home-flagship__copy">
+                <span className="home-flagship__eyebrow">Home Companion</span>
+                <h3 className="home-title-sm">Lifelike companionship at home.</h3>
+                <p className="home-flagship__body">
+                  Soft plush presence meets on-device AI, acoustic interaction, and natural
+                  animatronic motion.
+                </p>
+                <div className="home-flagship__actions">
+                  <Link className="home-button home-button--prominent" href="/panguan">
+                    Know more about PANGUAN
+                    <ArrowRightIcon />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      </div>
+
+      {/* Band 4: Other Use Cases Showcase (Stepped dark surface #0f1013 + #081f32 marine panel block) */}
+      <div className="home-band home-band--alt" id="features">
+        <section className="home-section">
+          <Reveal className="home-section__intro">
+            <SectionLabel>Other use cases</SectionLabel>
+            <h2 className="home-title-lg home-title-lg--discover">
+              Beyond the home <span>— field-tested in collaboration</span> with Ocean Park Hong
+              Kong.
             </h2>
           </Reveal>
 
@@ -313,8 +355,8 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Band 4: Penguin Caretaking Deep-Dive (Stepped dark surface #0f1013) */}
-      <div className="home-band home-band--alt">
+      {/* Band 5: Penguin Caretaking Deep-Dive (Base dark canvas #0a0a0a) */}
+      <div className="home-band home-band--base">
         <section className="home-section">
           <Reveal className="home-section__intro">
             <SectionLabel>Penguin Caretaking</SectionLabel>
@@ -328,8 +370,8 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Band 5: Souvenir Retail Deep-Dive (Base dark canvas #0a0a0a) */}
-      <div className="home-band home-band--base" id="souvenir-retail">
+      {/* Band 6: Souvenir Retail Deep-Dive (Stepped dark surface #0f1013) */}
+      <div className="home-band home-band--alt" id="souvenir-retail">
         <section className="home-section">
           <Reveal className="home-section__split-header">
             <div className="home-section__intro">
@@ -368,8 +410,8 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Band 6: Testimonials (Stepped dark surface #0f1013) */}
-      <div className="home-band home-band--alt" id="testimonials">
+      {/* Band 7: Testimonials (Base dark canvas #0a0a0a) */}
+      <div className="home-band home-band--base" id="testimonials">
         <section className="home-section">
           <Reveal className="home-section__intro">
             <SectionLabel>Testimonials</SectionLabel>
@@ -383,8 +425,8 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Band 7: Final CTA (Base dark canvas #0a0a0a) */}
-      <div className="home-band home-band--base home-band--last" id="final-cta">
+      {/* Band 8: Final CTA (Stepped dark surface #0f1013) */}
+      <div className="home-band home-band--alt home-band--last" id="final-cta">
         <section className="home-section home-section--cta">
           <Reveal className="home-cta">
             <Image
@@ -438,6 +480,15 @@ function CheckIcon() {
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="8.5" />
       <path d="M8.5 12.2l2.4 2.4 4.6-5" />
+    </svg>
+  );
+}
+
+function ArrowRightIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
     </svg>
   );
 }
