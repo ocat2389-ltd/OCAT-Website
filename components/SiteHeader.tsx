@@ -126,6 +126,7 @@ export function SiteHeader({ initialTheme = "light" }: { initialTheme?: NavTheme
                 {link.label}
               </Link>
             ))}
+            <a href="#contact">Contact</a>
           </nav>
           <button
             className="site-header__toggle"
@@ -162,6 +163,13 @@ export function SiteHeader({ initialTheme = "light" }: { initialTheme?: NavTheme
               {link.label}
             </Link>
           ))}
+          <a
+            href="#contact"
+            style={{ "--enter-delay": `${80 + links.length * 50}ms` } as CSSProperties}
+            onClick={() => setOpen(false)}
+          >
+            Contact
+          </a>
         </nav>
         <button
           className="site-menu__close"

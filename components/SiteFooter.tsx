@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FooterContact } from "@/components/FooterContact";
 
 export function SiteFooter({ theme = "light" }: { theme?: "dark" | "light" }) {
   const logoSrc = theme === "dark" ? "/brand/ocat-logo-dark.png" : "/brand/ocat-logo-light.png";
 
   return (
-    <footer className="site-footer" data-theme={theme}>
+    <footer className="site-footer" id="contact" data-theme={theme}>
       <div className="site-footer__inner">
         <div className="site-footer__top">
           <div className="site-footer__brand">
@@ -26,11 +27,13 @@ export function SiteFooter({ theme = "light" }: { theme?: "dark" | "light" }) {
             <div className="site-footer__links">
               <Link href="/#about">Vision</Link>
               <Link href="/#robot">Robot</Link>
+              <Link href="/panguan">PANGUAN</Link>
               <Link href="/#features">Use Cases</Link>
               <Link href="/#testimonials">Testimonials</Link>
               <Link href="/blog">Blog</Link>
             </div>
           </nav>
+          <FooterContact />
         </div>
         <div className="site-footer__bottom">
           <p className="site-footer__legal">2026 OCAT Limited. All Rights Reserved.</p>

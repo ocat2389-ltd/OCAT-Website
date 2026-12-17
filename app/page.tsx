@@ -440,9 +440,9 @@ export default function Home() {
                 Step into the future, guided by physical AI animatronics
               </h2>
               <p>Experience the tool right now. Just dive in and see what AI can do for you.</p>
-              <Link className="home-button" href="/blog/panguan-ocean-park">
+              <a className="home-button" href="#contact">
                 Request Demo
-              </Link>
+              </a>
             </div>
           </Reveal>
         </section>
