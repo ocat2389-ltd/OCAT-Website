@@ -50,6 +50,7 @@ export function PanguanOnePager() {
           alt={ONE_PAGER_ALT}
           sizes="(max-width: 1199px) calc(100vw - 48px), 1120px"
           className="panguan-onepager__image"
+          unoptimized
         />
         <span className="panguan-onepager__badge" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -140,6 +141,7 @@ export function PanguanOnePager() {
                 sizes="96vw"
                 className="panguan-lightbox__image"
                 priority
+                unoptimized
               />
             </div>
           </div>

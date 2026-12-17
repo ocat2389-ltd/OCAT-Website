@@ -160,8 +160,8 @@ export default function PanguanPage() {
         <section className="home-section home-section--cta">
           <Reveal className="home-cta panguan-cta">
             <Image
-              src="/home/cta-skeleton.jpeg"
-              alt=""
+              src="/panguan/ocean-park-field-test.jpg"
+              alt="PANGUAN remotely operated beside king penguins during an Ocean Park Hong Kong field test"
               fill
               sizes="(max-width: 1199px) calc(100vw - 48px), 1120px"
             />

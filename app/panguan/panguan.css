@@ -821,6 +821,20 @@
 
 /* Footer CTA */
 
+.panguan-cta > img {
+  opacity: 0.65;
+  object-position: center 42%;
+}
+
+.panguan-cta::after {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 8, 12, 0.84) 0%,
+    rgba(6, 8, 12, 0.52) 48%,
+    rgba(6, 8, 12, 0.18) 100%
+  );
+}
+
 .panguan-cta__content {
   max-width: 520px;
 }
