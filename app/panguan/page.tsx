@@ -148,6 +148,10 @@ export default function PanguanPage() {
             <h2 className="home-title-lg">
               Specs &amp; rentals at a glance.
             </h2>
+            <p className="panguan-onepager__subtitle">
+              One robot built for both worlds — deploy PANGUAN at exhibitions, theme parks, and
+              elderly care homes, or welcome it into everyday home life.
+            </p>
           </Reveal>
           <Reveal className="home-block-wrap">
             <PanguanOnePager />
