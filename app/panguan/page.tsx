@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/home/Reveal";
 import { PanguanHeroPenguin } from "@/components/panguan/PanguanHeroPenguin";
+import { PanguanOnePager } from "@/components/panguan/PanguanOnePager";
 import { PanguanSpecStage } from "@/components/panguan/PanguanSpecStage";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -45,6 +46,9 @@ export default function PanguanPage() {
                 </a>
                 <a className="home-button home-button--ghost" href="#demo">
                   Watch Demo
+                </a>
+                <a className="home-button home-button--ghost" href="#one-pager">
+                  Product One-Pager
                 </a>
               </div>
             </div>
@@ -136,8 +140,23 @@ export default function PanguanPage() {
         </section>
       </div>
 
-      {/* Band 5: Minimalist Footer CTA */}
-      <div className="home-band home-band--base home-band--last">
+      {/* Band 5: Product One-Pager / Sell Sheet */}
+      <div className="home-band home-band--base" id="one-pager">
+        <section className="home-section">
+          <Reveal className="home-section__intro">
+            <p className="home-label">Product One-Pager</p>
+            <h2 className="home-title-lg">
+              Specs &amp; rentals at a glance.
+            </h2>
+          </Reveal>
+          <Reveal className="home-block-wrap">
+            <PanguanOnePager />
+          </Reveal>
+        </section>
+      </div>
+
+      {/* Band 6: Minimalist Footer CTA */}
+      <div className="home-band home-band--alt home-band--last">
         <section className="home-section home-section--cta">
           <Reveal className="home-cta panguan-cta">
             <Image
