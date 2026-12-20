@@ -555,7 +555,7 @@ html:has(.home) {
   line-height: 1.55;
 }
 
-/* Band 2: Meet Panguan / Robot Stage */
+/* Band 2: Unified Meet Panguan — Side-by-Side Real Robot Photo + Interactive Stage */
 
 .home-section--robot {
   gap: 36px;
@@ -571,10 +571,17 @@ html:has(.home) {
 
 .home-robot__heading-row {
   width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 340px);
+  align-items: center;
+  gap: 48px;
+}
+
+.home-robot__copy {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
 }
 
 .home-robot__title {
@@ -582,17 +589,60 @@ html:has(.home) {
 }
 
 .home-robot__lede {
-  max-width: 360px;
+  max-width: 480px;
   color: var(--home-muted);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
 }
 
-.home-robot__aside {
+.home-robot__copy .home-button--prominent {
+  margin-top: 4px;
+}
+
+.home-robot-showcase {
+  --rs-opacity: 0;
+  --rs-y: 24px;
+  --rs-scale: 0.95;
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 12px;
+  opacity: var(--rs-opacity);
+  transform: translate3d(0, var(--rs-y), 0) scale(var(--rs-scale));
+  will-change: transform, opacity;
+}
+
+.home-robot-showcase__glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 117, 31, 0.16) 0%,
+    rgba(56, 182, 255, 0.08) 46%,
+    rgba(255, 117, 31, 0) 72%
+  );
+  pointer-events: none;
+}
+
+.home-robot-showcase__img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(260px, 100%);
+  height: auto;
+  filter: drop-shadow(0 18px 28px rgba(32, 36, 39, 0.14));
+}
+
+.home-robot-showcase__shadow {
+  width: 170px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(32, 36, 39, 0.2) 0%, rgba(32, 36, 39, 0) 100%);
 }
 
 .home-robot__stage {
@@ -604,8 +654,8 @@ html:has(.home) {
   background:
     radial-gradient(
       48% 56% at 50% 46%,
-      rgba(255, 117, 31, 0.13) 0%,
-      rgba(56, 182, 255, 0.09) 46%,
+      rgba(255, 117, 31, 0.12) 0%,
+      rgba(56, 182, 255, 0.08) 46%,
       rgba(255, 255, 255, 0.96) 100%
     ),
     #ffffff;
@@ -1216,6 +1266,8 @@ html:has(.home) {
   margin-top: 10px;
   background: #ffffff;
   color: #202427;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .home-cta__content .home-button:hover {
@@ -1239,7 +1291,15 @@ html:has(.home) {
 /* Responsive Breakpoints */
 
 @media (max-width: 1023px) {
-  .home-robot__heading-row,
+  .home-robot__heading-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .home-robot-showcase {
+    justify-self: center;
+  }
+
   .home-section__split-header {
     flex-direction: column;
     align-items: flex-start;
@@ -1304,6 +1364,10 @@ html:has(.home) {
 
   .home-pillars__media {
     aspect-ratio: 16 / 10;
+  }
+
+  .home-robot-showcase__img {
+    width: min(210px, 62vw);
   }
 
   .home-robot__grid {

@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FeatureList, type FeatureListItem } from "@/components/home/FeatureList";
+import { RequestDemoButton } from "@/components/home/RequestDemoButton";
 import { Reveal } from "@/components/home/Reveal";
+import { RobotBackground } from "@/components/home/RobotBackground";
 import { RobotPenguin } from "@/components/home/RobotPenguin";
 import { Testimonials, type Testimonial } from "@/components/home/Testimonials";
 import { UseCaseTabs, type UseCase } from "@/components/home/UseCaseTabs";
@@ -235,16 +237,16 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Band 2: Meet Panguan / Interactive Robot Stage */}
+      {/* Band 2: Unified Meet Panguan — Interactive Stage & Home Companion */}
       <div className="home-band home-band--alt" id="robot">
         <OrangeAccent variant="left-bloom" />
         <section className="home-section home-section--robot">
           <Reveal className="home-robot__header">
             <div className="home-robot__heading-row">
-              <h2 className="home-title-lg home-robot__title">
-                Meet Panguan <span>— gentle biomimetic form outside, physical AI within.</span>
-              </h2>
-              <div className="home-robot__aside">
+              <div className="home-robot__copy">
+                <h2 className="home-title-lg home-robot__title">
+                  Meet Panguan <span>— gentle biomimetic form outside, physical AI within.</span>
+                </h2>
                 <p className="home-robot__lede">
                   Designed from the ground up to earn trust in sensitive animal habitats and
                   high-touch public spaces alike.
@@ -254,6 +256,7 @@ export default function Home() {
                   <ArrowRightIcon />
                 </Link>
               </div>
+              <RobotBackground />
             </div>
           </Reveal>
 
@@ -286,18 +289,6 @@ export default function Home() {
               </div>
             </div>
           </Reveal>
-        </section>
-      </div>
-
-      {/* Band 3: PANGUAN Home Robot Flagship Showcase */}
-      <div className="home-band home-band--base" id="home-robot">
-        <OrangeAccent variant="right-ring" />
-        <section className="home-section">
-          <Reveal className="home-section__intro">
-            <h2 className="home-title-lg home-title-lg--discover">
-              Discover PANGUAN <span>— OCAT&apos;s flagship expressive animatronic robot.</span>
-            </h2>
-          </Reveal>
 
           <Reveal className="home-block-wrap">
             <div className="home-flagship">
@@ -318,20 +309,15 @@ export default function Home() {
                   Soft plush presence meets on-device AI, acoustic interaction, and natural
                   animatronic motion.
                 </p>
-                <div className="home-flagship__actions">
-                  <Link className="home-button home-button--prominent" href="/panguan">
-                    Know more about PANGUAN
-                    <ArrowRightIcon />
-                  </Link>
-                </div>
               </div>
             </div>
           </Reveal>
         </section>
       </div>
 
-      {/* Band 4: Other Use Cases Showcase (Stepped dark surface #0f1013 + #081f32 marine panel block) */}
-      <div className="home-band home-band--alt" id="features">
+      {/* Band 3: Other Use Cases Showcase */}
+      <div className="home-band home-band--base" id="features">
+        <OrangeAccent variant="right-ring" />
         <section className="home-section">
           <Reveal className="home-section__intro">
             <h2 className="home-title-lg home-title-lg--discover">
@@ -356,8 +342,8 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Band 5: Penguin Caretaking Deep-Dive */}
-      <div className="home-band home-band--base">
+      {/* Band 4: Penguin Caretaking Deep-Dive */}
+      <div className="home-band home-band--alt">
         <OrangeAccent variant="bottom-left-arc" />
         <section className="home-section">
           <Reveal className="home-section__intro">
@@ -372,8 +358,8 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Band 6: Souvenir Retail Deep-Dive (Stepped dark surface #0f1013) */}
-      <div className="home-band home-band--alt" id="souvenir-retail">
+      {/* Band 5: Souvenir Retail Deep-Dive */}
+      <div className="home-band home-band--base" id="souvenir-retail">
         <section className="home-section">
           <Reveal className="home-section__split-header">
             <div className="home-section__intro">
@@ -412,8 +398,8 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Band 7: Testimonials */}
-      <div className="home-band home-band--base" id="testimonials">
+      {/* Band 6: Testimonials */}
+      <div className="home-band home-band--alt" id="testimonials">
         <OrangeAccent variant="top-right-arc" />
         <section className="home-section">
           <Reveal className="home-section__intro">
@@ -427,8 +413,8 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Band 8: Final CTA (Stepped dark surface #0f1013) */}
-      <div className="home-band home-band--alt home-band--last" id="final-cta">
+      {/* Band 7: Final CTA */}
+      <div className="home-band home-band--base home-band--last" id="final-cta">
         <section className="home-section home-section--cta">
           <Reveal className="home-cta">
             <Image
@@ -442,9 +428,7 @@ export default function Home() {
                 Step into the future, guided by physical AI animatronics
               </h2>
               <p>Experience the tool right now. Just dive in and see what AI can do for you.</p>
-              <a className="home-button" href="#contact">
-                Request Demo
-              </a>
+              <RequestDemoButton />
             </div>
           </Reveal>
         </section>
