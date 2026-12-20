@@ -3,64 +3,226 @@
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import { OcatCatMark } from "@/components/OcatCatMark";
+import { ONBOARDING_DONE_EVENT } from "@/components/Onboarding";
 
 export type NavTheme = "hero" | "dark" | "light";
 
-const themes: readonly string[] = ["hero", "dark", "light"];
+type NavItem =
+  | { kind: "route"; href: Route; label: string; matchPath?: string; sectionId?: string }
+  | { kind: "anchor"; href: string; label: string; sectionId: string };
 
-const links: { href: Route; label: string }[] = [
-  { href: "/", label: "Home" },
-  { href: "/#about", label: "Vision" },
-  { href: "/#robot", label: "Robot" },
-  { href: "/panguan", label: "PANGUAN" },
-  { href: "/#features", label: "Use Cases" },
-  { href: "/#testimonials", label: "Testimonials" },
-  { href: "/blog", label: "Blog" },
+const navItems: readonly NavItem[] = [
+  { kind: "route", href: "/", label: "Home", matchPath: "/", sectionId: "hero" },
+  { kind: "route", href: "/#about", label: "Vision", sectionId: "about" },
+  { kind: "route", href: "/#robot", label: "Robot", sectionId: "robot" },
+  { kind: "route", href: "/panguan", label: "PANGUAN", matchPath: "/panguan" },
+  { kind: "route", href: "/#features", label: "Use Cases", sectionId: "features" },
+  { kind: "route", href: "/#testimonials", label: "Testimonials", sectionId: "testimonials" },
+  { kind: "route", href: "/blog", label: "Blog", matchPath: "/blog" },
+  { kind: "anchor", href: "#contact", label: "Contact", sectionId: "contact" },
 ];
 
 // Below this width the inline links collapse into the full-screen menu (keep in sync with globals.css).
 const MENU_QUERY = "(max-width: 820px)";
 
-// The header takes its theme from whichever [data-nav-theme] region sits underneath it.
-// Regions are read in DOM order, so a nested region overrides its parent; no region means "light".
-export function SiteHeader({ initialTheme = "light" }: { initialTheme?: NavTheme }) {
+interface PillRect {
+  left: number;
+  width: number;
+  height: number;
+}
+
+function getRouteDefaultHref(pathname: string | null): string {
+  if (!pathname || pathname === "/") return "/";
+  if (pathname === "/panguan" || pathname.startsWith("/panguan/")) return "/panguan";
+  if (pathname === "/blog" || pathname.startsWith("/blog/")) return "/blog";
+  return "/";
+}
+
+function getHrefForHash(hash: string, pathname: string | null): string | null {
+  const id = hash.replace(/^#/, "");
+  if (!id) return null;
+  if (id === "contact") return "#contact";
+  if (pathname === "/") {
+    const found = navItems.find((item) => item.sectionId === id);
+    if (found) return found.href;
+  }
+  return null;
+}
+
+export function SiteHeader({ initialTheme: _initialTheme = "light" }: { initialTheme?: NavTheme }) {
+  const pathname = usePathname();
   const ref = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  const [theme, setTheme] = useState<NavTheme>(initialTheme);
+  const clickLockUntilRef = useRef(0);
+
   const [open, setOpen] = useState(false);
+  const [catPlayKey, setCatPlayKey] = useState(0);
+  const [barHovered, setBarHovered] = useState(false);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [pillRect, setPillRect] = useState<PillRect | null>(null);
+  const [pillShouldAnimate, setPillShouldAnimate] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>(() => getRouteDefaultHref(pathname));
+  const hadActivePillRef = useRef(false);
 
+  const measureItem = useCallback((index: number) => {
+    const navEl = navRef.current;
+    const itemEl = itemRefs.current[index];
+    if (!navEl || !itemEl) return;
+
+    // Use offsetLeft / offsetWidth so CSS scale() transforms on the hovered link
+    // don't skew the container-relative pill position.
+    setPillRect({
+      left: itemEl.offsetLeft,
+      width: itemEl.offsetWidth,
+      height: itemEl.offsetHeight,
+    });
+  }, []);
+
+  const handleItemEnter = useCallback(
+    (index: number) => {
+      const shouldSlide = hadActivePillRef.current;
+      hadActivePillRef.current = true;
+      setPillShouldAnimate(shouldSlide);
+      setHoveredIndex(index);
+      measureItem(index);
+    },
+    [measureItem],
+  );
+
+  const handleNavLeave = useCallback(() => {
+    hadActivePillRef.current = false;
+    setHoveredIndex(null);
+    setPillShouldAnimate(false);
+  }, []);
+
+  const handleItemClick = useCallback((item: NavItem) => {
+    setActiveHref(item.href);
+    // Pause scroll-spy briefly while smooth scrolling settles on the clicked section
+    clickLockUntilRef.current = performance.now() + 750;
+  }, []);
+
+  // Sync active dot with route, URL hash, and live scroll position across sections
   useEffect(() => {
-    let frame = 0;
+    const defaultHref = getRouteDefaultHref(pathname);
+    const initialFromHash =
+      typeof window !== "undefined" ? getHrefForHash(window.location.hash, pathname) : null;
+    setActiveHref(initialFromHash ?? defaultHref);
 
-    const update = () => {
-      frame = 0;
-      const probe = (ref.current?.offsetHeight ?? 56) / 2;
-      let next: NavTheme = "light";
-      for (const region of document.querySelectorAll<HTMLElement>("[data-nav-theme]")) {
-        const rect = region.getBoundingClientRect();
-        const value = region.dataset.navTheme ?? "";
-        if (rect.top <= probe && rect.bottom > probe && themes.includes(value)) {
-          next = value as NavTheme;
+    let raf = 0;
+
+    const updateFromScroll = () => {
+      raf = 0;
+      if (performance.now() < clickLockUntilRef.current) {
+        return;
+      }
+
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      const contactEl = document.getElementById("contact");
+
+      // If scrolled near the bottom footer, highlight Contact
+      if (
+        contactEl &&
+        (scrollBottom >= docHeight - 40 ||
+          contactEl.getBoundingClientRect().top <= window.innerHeight * 0.45)
+      ) {
+        setActiveHref("#contact");
+        return;
+      }
+
+      if (pathname !== "/") {
+        setActiveHref(defaultHref);
+        return;
+      }
+
+      // On Home, track whichever section crosses the upper-third viewport probe
+      const probeY = Math.max(96, window.innerHeight * 0.32);
+      const sectionItems = navItems.filter(
+        (item) => item.sectionId && item.sectionId !== "contact",
+      );
+
+      let current: string = "/";
+      for (const item of sectionItems) {
+        const el = item.sectionId ? document.getElementById(item.sectionId) : null;
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY) {
+          current = item.href;
         }
       }
-      setTheme(next);
-    };
-    const schedule = () => {
-      frame ||= requestAnimationFrame(update);
+      setActiveHref(current);
     };
 
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+    const onScroll = () => {
+      raf ||= window.requestAnimationFrame(updateFromScroll);
     };
+
+    const onHashChange = () => {
+      const fromHash = getHrefForHash(window.location.hash, pathname);
+      if (fromHash) {
+        setActiveHref(fromHash);
+        clickLockUntilRef.current = performance.now() + 750;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("hashchange", onHashChange);
+    };
+  }, [pathname]);
+
+  // Continuously track the hovered link's position & size while the bar expands (58px -> 74px)
+  useEffect(() => {
+    if (hoveredIndex === null) return;
+    let raf = 0;
+    const start = performance.now();
+    const track = (now: number) => {
+      measureItem(hoveredIndex);
+      if (now - start < 380) {
+        raf = window.requestAnimationFrame(track);
+      }
+    };
+    raf = window.requestAnimationFrame(track);
+    const onResize = () => measureItem(hoveredIndex);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [hoveredIndex, barHovered, measureItem]);
+
+  useEffect(() => {
+    let timer = 0;
+    const scheduleGreet = (delayMs: number) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        setCatPlayKey((k) => k + 1);
+      }, delayMs);
+    };
+
+    if (window.__ocatOnboardingDone) {
+      scheduleGreet(260);
+    } else {
+      const onDone = () => scheduleGreet(220);
+      window.addEventListener(ONBOARDING_DONE_EVENT, onDone, { once: true });
+      return () => {
+        window.removeEventListener(ONBOARDING_DONE_EVENT, onDone);
+        window.clearTimeout(timer);
+      };
+    }
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -104,30 +266,121 @@ export function SiteHeader({ initialTheme = "light" }: { initialTheme?: NavTheme
     };
   }, [open]);
 
-  const logoSrc = theme === "light" ? "/brand/ocat-nav-light.png" : "/brand/ocat-nav-dark.png";
-
   return (
     <>
-      <header className="site-header" data-theme={theme} ref={ref}>
+      <header
+        className={barHovered ? "site-header is-expanded" : "site-header"}
+        data-theme="light"
+        ref={ref}
+        onMouseEnter={() => setBarHovered(true)}
+        onMouseLeave={() => {
+          setBarHovered(false);
+          handleNavLeave();
+        }}
+      >
         <div className="site-header__inner">
-          <Link className="site-header__brand" href="/" aria-label="OCAT Robotics home">
+          <Link
+            className="site-header__brand"
+            href="/"
+            aria-label="OCAT Robotics home"
+            onMouseEnter={() => setCatPlayKey((k) => k + 1)}
+            onClick={() => handleItemClick(navItems[0])}
+          >
+            <OcatCatMark className="site-header__cat" playKey={catPlayKey} />
             <Image
-              src={logoSrc}
+              className="site-header__wordmark"
+              src="/brand/ocat-wordmark-light.png"
               alt="OCAT Robotics"
-              width={107}
-              height={34}
+              width={242}
+              height={119}
               priority
               unoptimized
             />
           </Link>
-          <nav className="site-header__nav" aria-label="Primary navigation">
-            {links.map((link) => (
-              <Link href={link.href} key={link.href}>
-                {link.label}
-              </Link>
-            ))}
-            <a href="#contact">Contact</a>
+
+          <nav
+            className={hoveredIndex !== null ? "site-header__nav has-hover" : "site-header__nav"}
+            aria-label="Primary navigation"
+            ref={navRef}
+            onMouseLeave={handleNavLeave}
+          >
+            <span
+              className={[
+                "site-header__pill",
+                hoveredIndex !== null && pillRect ? "is-visible" : "",
+                pillShouldAnimate ? "is-gliding" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              aria-hidden="true"
+              style={
+                pillRect
+                  ? {
+                      width: `${pillRect.width}px`,
+                      height: `${pillRect.height}px`,
+                      transform: `translate3d(${pillRect.left}px, -50%, 0)`,
+                    }
+                  : undefined
+              }
+            />
+
+            {navItems.map((item, index) => {
+              const isHovered = hoveredIndex === index;
+              const isCurrent = activeHref === item.href;
+              const linkClass = [
+                "site-header__link",
+                isHovered ? "is-hovered" : "",
+                isCurrent ? "is-current" : "",
+              ]
+                .filter(Boolean)
+                .join(" ");
+
+              if (item.kind === "anchor") {
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className={linkClass}
+                    aria-current={isCurrent ? "location" : undefined}
+                    ref={(el) => {
+                      itemRefs.current[index] = el;
+                    }}
+                    onMouseEnter={() => handleItemEnter(index)}
+                    onClick={() => handleItemClick(item)}
+                    onFocus={() => {
+                      setBarHovered(true);
+                      handleItemEnter(index);
+                    }}
+                    onBlur={handleNavLeave}
+                  >
+                    <span className="site-header__link-label">{item.label}</span>
+                  </a>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={linkClass}
+                  aria-current={isCurrent ? (item.matchPath ? "page" : "location") : undefined}
+                  ref={(el) => {
+                    itemRefs.current[index] = el;
+                  }}
+                  onMouseEnter={() => handleItemEnter(index)}
+                  onClick={() => handleItemClick(item)}
+                  onFocus={() => {
+                    setBarHovered(true);
+                    handleItemEnter(index);
+                  }}
+                  onBlur={handleNavLeave}
+                >
+                  <span className="site-header__link-label">{item.label}</span>
+                </Link>
+              );
+            })}
           </nav>
+
           <button
             className="site-header__toggle"
             type="button"
@@ -153,23 +406,33 @@ export function SiteHeader({ initialTheme = "light" }: { initialTheme?: NavTheme
         ref={menuRef}
       >
         <nav className="site-menu__links" aria-label="Menu navigation">
-          {links.map((link, index) => (
-            <Link
-              href={link.href}
-              key={link.href}
-              style={{ "--enter-delay": `${80 + index * 50}ms` } as CSSProperties}
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <a
-            href="#contact"
-            style={{ "--enter-delay": `${80 + links.length * 50}ms` } as CSSProperties}
-            onClick={() => setOpen(false)}
-          >
-            Contact
-          </a>
+          {navItems.map((item, index) =>
+            item.kind === "anchor" ? (
+              <a
+                key={item.href}
+                href={item.href}
+                style={{ "--enter-delay": `${80 + index * 50}ms` } as CSSProperties}
+                onClick={() => {
+                  handleItemClick(item);
+                  setOpen(false);
+                }}
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                href={item.href}
+                key={item.href}
+                style={{ "--enter-delay": `${80 + index * 50}ms` } as CSSProperties}
+                onClick={() => {
+                  handleItemClick(item);
+                  setOpen(false);
+                }}
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
         </nav>
         <button
           className="site-menu__close"

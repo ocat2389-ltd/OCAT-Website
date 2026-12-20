@@ -241,7 +241,6 @@ export function PanguanSpecStage() {
     <div className="panguan-spec-track" ref={trackRef}>
       <div className="panguan-spec-sticky">
         <header className="panguan-specs-intro">
-          <p className="home-label">Specifications</p>
           <h2 className="home-title-lg">
             Built to feel alive.{" "}
             <span>

@@ -6,6 +6,7 @@ import { Reveal } from "@/components/home/Reveal";
 import { RobotPenguin } from "@/components/home/RobotPenguin";
 import { Testimonials, type Testimonial } from "@/components/home/Testimonials";
 import { UseCaseTabs, type UseCase } from "@/components/home/UseCaseTabs";
+import { OrangeAccent } from "@/components/OrangeAccent";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./home.css";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a0a0a",
+  themeColor: "#faf8f5",
 };
 
 const YOUTUBE_ID = "bQucrv3WtlI";
@@ -156,7 +157,7 @@ const testimonials: Testimonial[] = [
 
 export default function Home() {
   return (
-    <main className="home" data-nav-theme="dark">
+    <main className="home" data-nav-theme="light">
       <SiteHeader initialTheme="hero" />
 
       <header className="home-hero" id="hero" data-nav-theme="hero">
@@ -179,8 +180,9 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Band 1: Vision & Engineering Pillars (Base dark canvas #0a0a0a) */}
+      {/* Band 1: Vision & Engineering Pillars */}
       <div className="home-band home-band--base" id="about">
+        <OrangeAccent variant="top-right-arc" />
         <section className="home-section home-section--vision">
           <Reveal className="home-vision">
             <div className="home-vision__main">
@@ -233,11 +235,11 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Band 2: Meet Panguan / Interactive Robot Stage (Stepped dark surface #0f1013) */}
+      {/* Band 2: Meet Panguan / Interactive Robot Stage */}
       <div className="home-band home-band--alt" id="robot">
+        <OrangeAccent variant="left-bloom" />
         <section className="home-section home-section--robot">
           <Reveal className="home-robot__header">
-            <SectionLabel>Learn More of the Robot</SectionLabel>
             <div className="home-robot__heading-row">
               <h2 className="home-title-lg home-robot__title">
                 Meet Panguan <span>— gentle biomimetic form outside, physical AI within.</span>
@@ -287,11 +289,11 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Band 3: PANGUAN Home Robot Flagship Showcase (Base dark canvas #0a0a0a) */}
+      {/* Band 3: PANGUAN Home Robot Flagship Showcase */}
       <div className="home-band home-band--base" id="home-robot">
+        <OrangeAccent variant="right-ring" />
         <section className="home-section">
           <Reveal className="home-section__intro">
-            <SectionLabel>Home Robot</SectionLabel>
             <h2 className="home-title-lg home-title-lg--discover">
               Discover PANGUAN <span>— OCAT&apos;s flagship expressive animatronic robot.</span>
             </h2>
@@ -332,7 +334,6 @@ export default function Home() {
       <div className="home-band home-band--alt" id="features">
         <section className="home-section">
           <Reveal className="home-section__intro">
-            <SectionLabel>Other use cases</SectionLabel>
             <h2 className="home-title-lg home-title-lg--discover">
               Beyond the home <span>— field-tested in collaboration</span> with Ocean Park Hong
               Kong.
@@ -355,8 +356,9 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Band 5: Penguin Caretaking Deep-Dive (Base dark canvas #0a0a0a) */}
+      {/* Band 5: Penguin Caretaking Deep-Dive */}
       <div className="home-band home-band--base">
+        <OrangeAccent variant="bottom-left-arc" />
         <section className="home-section">
           <Reveal className="home-section__intro">
             <SectionLabel>Penguin Caretaking</SectionLabel>
@@ -410,11 +412,11 @@ export default function Home() {
         </section>
       </div>
 
-      {/* Band 7: Testimonials (Base dark canvas #0a0a0a) */}
+      {/* Band 7: Testimonials */}
       <div className="home-band home-band--base" id="testimonials">
+        <OrangeAccent variant="top-right-arc" />
         <section className="home-section">
           <Reveal className="home-section__intro">
-            <SectionLabel>Testimonials</SectionLabel>
             <h2 className="home-title-lg home-title-lg--stack">
               What others whisper <span>about the experience</span>
             </h2>
@@ -448,7 +450,7 @@ export default function Home() {
         </section>
       </div>
 
-      <SiteFooter theme="dark" />
+      <SiteFooter theme="light" />
     </main>
   );
 }

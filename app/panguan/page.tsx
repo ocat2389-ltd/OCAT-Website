@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/home/Reveal";
+import { OrangeAccent } from "@/components/OrangeAccent";
 import { PanguanHeroPenguin } from "@/components/panguan/PanguanHeroPenguin";
 import { PanguanOnePager } from "@/components/panguan/PanguanOnePager";
 import { PanguanSpecStage } from "@/components/panguan/PanguanSpecStage";
@@ -19,23 +20,23 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a0a0a",
+  themeColor: "#faf8f5",
 };
 
 export default function PanguanPage() {
   return (
-    <main className="home panguan" data-nav-theme="dark">
-      <SiteHeader initialTheme="dark" />
+    <main className="home panguan" data-nav-theme="light">
+      <SiteHeader initialTheme="light" />
 
       {/* Band 1: Minimalist Studio Hero */}
       <div className="home-band home-band--base">
+        <OrangeAccent variant="top-right-arc" immediate />
         <section className="home-section panguan-hero">
           <div className="panguan-hero__grid">
             <div className="panguan-hero__copy">
               <Link className="panguan-backlink" href="/">
                 ← Home
               </Link>
-              <p className="home-label">OCAT Flagship Robot</p>
               <h1 className="panguan-hero__title">PANGUAN</h1>
               <p className="panguan-hero__lede">
                 Expressive animatronic companion, powered by on-device AI.
@@ -71,9 +72,9 @@ export default function PanguanPage() {
 
       {/* Band 3: Home Robot Demo Video */}
       <div className="home-band home-band--base" id="demo">
+        <OrangeAccent variant="left-bloom" />
         <section className="home-section">
           <Reveal className="home-section__intro">
-            <p className="home-label">Home Companion</p>
             <h2 className="home-title-lg">
               At home with PANGUAN.
             </h2>
@@ -96,7 +97,6 @@ export default function PanguanPage() {
       <div className="home-band home-band--alt" id="public">
         <section className="home-section">
           <Reveal className="home-section__intro">
-            <p className="home-label">Penguin in Public</p>
             <h2 className="home-title-lg">
               Real-world encounters. <span>Designed for delight.</span>
             </h2>
@@ -142,6 +142,7 @@ export default function PanguanPage() {
 
       {/* Band 5: Product One-Pager / Sell Sheet */}
       <div className="home-band home-band--base" id="one-pager">
+        <OrangeAccent variant="right-ring" />
         <section className="home-section">
           <Reveal className="home-section__intro">
             <p className="home-label">Product One-Pager</p>
@@ -184,7 +185,7 @@ export default function PanguanPage() {
         </section>
       </div>
 
-      <SiteFooter theme="dark" />
+      <SiteFooter theme="light" />
     </main>
   );
 }
