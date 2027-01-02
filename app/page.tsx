@@ -251,10 +251,15 @@ export default function Home() {
                   Designed from the ground up to earn trust in sensitive animal habitats and
                   high-touch public spaces alike.
                 </p>
-                <Link className="home-button home-button--prominent" href="/panguan">
-                  Know more about PANGUAN
-                  <ArrowRightIcon />
-                </Link>
+                <div className="home-robot__actions">
+                  <Link className="home-button home-button--prominent" href="/panguan">
+                    Know more about PANGUAN
+                    <ArrowRightIcon />
+                  </Link>
+                  <Link className="home-button home-button--ghost home-button--prominent-size" href="/rental">
+                    Rent PANGUAN
+                  </Link>
+                </div>
               </div>
               <RobotBackground />
             </div>

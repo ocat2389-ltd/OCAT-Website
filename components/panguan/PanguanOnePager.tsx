@@ -1,6 +1,7 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import onePagerB2bImage from "../../public/panguan/panguan-one-pager-b2b.jpg";
 import onePagerHomeImage from "../../public/panguan/panguan-one-pager.jpg";
@@ -172,9 +173,12 @@ export function PanguanOnePager() {
       </button>
 
       <div className="panguan-onepager__actions">
+        <Link className="home-button home-button--prominent" href="/rental">
+          Rent PANGUAN
+        </Link>
         <button
           type="button"
-          className="home-button home-button--prominent"
+          className="home-button home-button--ghost"
           onClick={() => setOpen(true)}
         >
           View Fullscreen
@@ -233,6 +237,13 @@ export function PanguanOnePager() {
               </div>
 
               <div className="panguan-lightbox__controls">
+                <Link
+                  className="home-button home-button--prominent panguan-lightbox__btn"
+                  href="/rental"
+                  onClick={() => setOpen(false)}
+                >
+                  Rent PANGUAN
+                </Link>
                 <a
                   className="home-button home-button--ghost panguan-lightbox__btn"
                   href={activeSheet.href}

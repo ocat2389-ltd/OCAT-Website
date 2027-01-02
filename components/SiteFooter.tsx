@@ -28,6 +28,7 @@ export function SiteFooter({ theme = "light" }: { theme?: "dark" | "light" }) {
               <Link href="/#about">Vision</Link>
               <Link href="/#robot">Robot</Link>
               <Link href="/panguan">PANGUAN</Link>
+              <Link href="/rental">Rental</Link>
               <Link href="/#features">Use Cases</Link>
               <Link href="/#testimonials">Testimonials</Link>
               <Link href="/blog">Blog</Link>

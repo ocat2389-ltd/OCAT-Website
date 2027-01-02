@@ -20,6 +20,7 @@ const navItems: readonly NavItem[] = [
   { kind: "route", href: "/#about", label: "Vision", sectionId: "about" },
   { kind: "route", href: "/#robot", label: "Robot", sectionId: "robot" },
   { kind: "route", href: "/panguan", label: "PANGUAN", matchPath: "/panguan" },
+  { kind: "route", href: "/rental", label: "Rental", matchPath: "/rental" },
   { kind: "route", href: "/#features", label: "Use Cases", sectionId: "features" },
   { kind: "route", href: "/#testimonials", label: "Testimonials", sectionId: "testimonials" },
   { kind: "route", href: "/blog", label: "Blog", matchPath: "/blog" },
@@ -38,6 +39,7 @@ interface PillRect {
 function getRouteDefaultHref(pathname: string | null): string {
   if (!pathname || pathname === "/") return "/";
   if (pathname === "/panguan" || pathname.startsWith("/panguan/")) return "/panguan";
+  if (pathname === "/rental" || pathname.startsWith("/rental/")) return "/rental";
   if (pathname === "/blog" || pathname.startsWith("/blog/")) return "/blog";
   return "/";
 }
